@@ -1,5 +1,5 @@
 // Offline cache. Change VERSION whenever any file in this folder changes.
-const VERSION = 'mystic-orbs-2.2.0-star-patch-r1';
+const VERSION = 'mystic-orbs-2.2.0-pause-menu-patch-r2';
 const FILES = ['./', './index.html', './audio/music.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-192.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './favicon.ico'];
 

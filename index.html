@@ -93,7 +93,7 @@ input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:-2px;borde
  <fieldset><legend>Graphics</legend><div class="seg d3"><button data-k="gfx" data-v="low">Low</button><button data-k="gfx" data-v="medium">Medium</button><button data-k="gfx" data-v="high">High</button></div><p id="d_gfx"></p></fieldset>
  <div class="col"><button class="pri" id="sBack">Back to menu</button><button id="sReset">Reset settings</button><p id="sMsg" role="status"></p></div></div></section>
 
-<section class="scr veil" id="pause"><div class="panel"><h2 class="metal">Paused</h2><p id="pInfo"></p><div class="col"><button class="pri" id="bRes">Resume</button><button id="bRe1">Restart level</button><button id="bSnd2">Sound: on</button><button id="bMap2">Star chart</button></div></div></section>
+<section class="scr veil" id="pause"><div class="panel"><h2 class="metal">Paused</h2><p id="pInfo"></p><div class="col"><button class="pri" id="bRes">Resume</button><button id="bRe1">Restart level</button><button id="bSnd2">Sound: on</button><button id="bHome2">Main menu</button></div></div></section>
 <section class="scr" id="win"><div class="panel"><h2 class="metal">Orbit cleared</h2><div class="stars" id="wStars"></div><dl id="wStat"></dl><div class="col"><button class="pri" id="bNext">Next level</button><button id="bRe2">Play again</button><button id="bMap3">Star chart</button></div></div></section>
 <section class="scr" id="lose"><div class="panel"><h2 class="metal">Swallowed</h2><p id="lInfo"></p><dl id="lStat"></dl><div class="col"><button class="pri" id="bRe3">Try again</button><button id="bMap4">Star chart</button></div></div></section>
 
@@ -765,7 +765,7 @@ function setOpt(k,v){if(mode!='home')return;if(k=='diff'&&okDiff(v)){SET.diff=v;
 function resetSettings(){if(mode!='home')return;Object.assign(SET,DEF);SV=PR[SET.diff];setGfx(SET.gfx);setVolumes();if(master)ramp(master.gain,1,.08);saveSettings();drawSettings();$('sMsg').textContent='Settings are back to default. Your progress is safe.'}
 sndTxt();$('settings').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){audio();SFX.ui();$('sMsg').textContent='';setOpt(b.dataset.k,b.dataset.v)}});
 for(const k of['music','sfx']){const el=$('v_'+k);el.addEventListener('input',()=>{audio();SET[k]=clamp(Math.round(+el.value),0,100);setVolumes();drawSettings()});el.addEventListener('change',()=>{saveSettings();if(k=='sfx')SFX.match(3,1)})}
-on('bSet',settings);on('sSnd',tog);on('sReset',resetSettings);on('sBack',home);on('bSnd',tog);on('bSnd2',tog);on('bPlay',()=>newGame(SV.open));on('bMap',map);on('bHome',home);on('bRes',resume);for(const b of['bRe1','bRe2','bRe3'])on(b,()=>newGame(cur));for(const b of['bMap2','bMap3','bMap4'])on(b,map);on('bNext',()=>cur<NL-1?newGame(cur+1):map());
+on('bSet',settings);on('sSnd',tog);on('sReset',resetSettings);on('sBack',home);on('bSnd',tog);on('bSnd2',tog);on('bPlay',()=>newGame(SV.open));on('bMap',map);on('bHome',home);on('bHome2',home);on('bRes',resume);for(const b of['bRe1','bRe2','bRe3'])on(b,()=>newGame(cur));for(const b of['bMap3','bMap4'])on(b,map);on('bNext',()=>cur<NL-1?newGame(cur+1):map());
 
 /* ---------- loop ---------- */
 const hot=()=>window.claude?.hot?.snapshot?.(()=>({lv:mode=='play'||mode=='pause'?cur:-1}));
